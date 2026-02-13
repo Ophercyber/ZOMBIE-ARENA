@@ -1,0 +1,48 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxgjw43klr187"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_bupin"]
+sky_top_color = Color(0.27943614, 0.33804253, 0.41613773, 1)
+sky_horizon_color = Color(0.53999424, 0.54689586, 0.55741966, 1)
+ground_horizon_color = Color(0.53999424, 0.54689586, 0.55741966, 1)
+
+[sub_resource type="Sky" id="Sky_r305v"]
+sky_material = SubResource("ProceduralSkyMaterial_bupin")
+
+[sub_resource type="Environment" id="Environment_52bhu"]
+background_mode = 2
+sky = SubResource("Sky_r305v")
+tonemap_mode = 2
+fog_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_upmy7"]
+albedo_color = Color(0.16987163, 0.6601167, 0, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bupin"]
+size = Vector3(100, 0.5, 100)
+
+[sub_resource type="NavigationMesh" id="NavigationMesh_bupin"]
+
+[node name="Node3D" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_52bhu")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(-0.99738055, 0.0439333, -0.057462372, 1.7943108e-09, 0.7944147, 0.6073758, 0.07233297, 0.60578483, -0.7923337, -38.44342, 73.79532, 51.060894)
+light_color = Color(0.5402246, 0.3389142, 0.17791224, 1)
+light_energy = 0.3
+shadow_enabled = true
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.062438965)
+size = Vector3(100, 0.5, 100)
+material = SubResource("StandardMaterial3D_upmy7")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="CSGBox3D"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CSGBox3D/StaticBody3D"]
+shape = SubResource("BoxShape3D_bupin")
+debug_color = Color(0.88235295, 0, 0.11372549, 0.41960785)
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_mesh = SubResource("NavigationMesh_bupin")
